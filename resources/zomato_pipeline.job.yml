@@ -1,0 +1,116 @@
+resources:
+  jobs:
+    zomato_pipeline:
+      name: Zomato_Data_Engineering_Pipeline
+      tasks:
+        - task_key: 01_Bronze_Ingestion
+          disable_auto_optimization: false
+          disabled: false
+          email_notifications: {}
+          max_retries: 1
+          min_retry_interval_millis: 300000
+          notebook_task:
+            notebook_path: ../notebooks/bronze/01_bronze_ingestion.py
+            source: WORKSPACE
+          retry_on_timeout: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: 02_Silver_Transformation
+          depends_on:
+            - task_key: 01_Bronze_Ingestion
+          disable_auto_optimization: false
+          disabled: false
+          email_notifications: {}
+          max_retries: 1
+          min_retry_interval_millis: 300000
+          notebook_task:
+            notebook_path: ../notebooks/silver/02_silver_transformation.py
+            source: WORKSPACE
+          retry_on_timeout: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: 03_Gold_Daily_Sales
+          depends_on:
+            - task_key: 02_Silver_Transformation
+          disable_auto_optimization: false
+          disabled: false
+          email_notifications: {}
+          max_retries: 1
+          min_retry_interval_millis: 300000
+          notebook_task:
+            notebook_path: ../notebooks/gold/03_Gold_Daily_Sales.py
+            source: WORKSPACE
+          retry_on_timeout: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: 04_Gold_Restaurant_Performance
+          depends_on:
+            - task_key: 02_Silver_Transformation
+          disable_auto_optimization: false
+          disabled: false
+          email_notifications: {}
+          max_retries: 1
+          min_retry_interval_millis: 300000
+          notebook_task:
+            notebook_path: ../notebooks/gold/04_Gold_Restaurant_Performance.py
+            source: WORKSPACE
+          retry_on_timeout: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: 05_Gold_Food_Performance
+          depends_on:
+            - task_key: 02_Silver_Transformation
+          disable_auto_optimization: false
+          disabled: false
+          email_notifications: {}
+          max_retries: 1
+          min_retry_interval_millis: 300000
+          notebook_task:
+            notebook_path: ../notebooks/gold/05_Gold_Food_Performance.py
+            source: WORKSPACE
+          retry_on_timeout: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: 06_Gold_Customer_Analytics
+          depends_on:
+            - task_key: 02_Silver_Transformation
+          disable_auto_optimization: false
+          disabled: false
+          email_notifications: {}
+          max_retries: 1
+          min_retry_interval_millis: 300000
+          notebook_task:
+            notebook_path: ../notebooks/gold/06_Gold_Customer_Analytics.py
+            source: WORKSPACE
+          retry_on_timeout: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: 07_Gold_Order_Summary
+          depends_on:
+            - task_key: 02_Silver_Transformation
+          disable_auto_optimization: false
+          disabled: false
+          email_notifications: {}
+          max_retries: 1
+          min_retry_interval_millis: 300000
+          notebook_task:
+            notebook_path: ../notebooks/gold/07_Gold_Order_Summary.py
+            source: WORKSPACE
+          retry_on_timeout: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+      email_notifications:
+        no_alert_for_skipped_runs: false
+      max_concurrent_runs: 1
+      performance_target: PERFORMANCE_OPTIMIZED
+      queue:
+        enabled: true
+      timeout_seconds: 0
+      webhook_notifications: {}
