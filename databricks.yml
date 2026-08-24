@@ -1,0 +1,12 @@
+bundle:
+  name: zomato-ai-data-platform
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://adb-7405616866014647.7.azuredatabricks.net
